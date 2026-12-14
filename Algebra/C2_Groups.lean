@@ -16,6 +16,59 @@ Formalizacao das demonstracoes de exercícios do livro "Algebra" de Michael Arti
 -/
 
 namespace Chapter02
+-- Seja S um conjunto. Prove que a lei de composicao ab = a para ∀ a,b ∈ S é associativa --
+theorem ex_1_1
+    (S : Type) [Mul S]
+    (h : ∀ a b : S, a * b = a) :
+    ∀ a b c: S, a*(b*c) = (a*b)*c := by
+
+  intro a b c
+  rw[h b c]
+  rw[h a b]
+  rw[h a c]
+
+  /- ex_1_3 Seja s: N+ -> N+ tal que s[n] = n+1 prove que  s nao tem inversos direitos
+  e infinitos inversos esquerdos -/
+def s (n : ℕ+) : ℕ+ := n + 1
+theorem no_right_inverse :
+    ¬ (∃ r : ℕ+ → ℕ+, ∀ n : ℕ+, s (r n) = n) := by
+  intro h
+  obtain ⟨r, hr⟩ := h
+
+  have h1 := hr 1 -- assumir que existe inverso direito --
+  unfold s at h1 -- tbm possivel usar rw[s] at h1 --
+
+  -- #check PNat.lt_add_left
+  have h2 : r 1 + 1 > 1 := by -- provar que r(1) + 1 > 1
+    exact PNat.lt_add_left 1 (r 1)
+
+  rw[h1] at h2
+  contradiction
+
+def l (k n : ℕ+) : ℕ+ := if n ≥ 2 then n - 1 else k
+
+theorem t_aux_1 :
+    ∀ k n : ℕ+, l k (s n) = n := by
+  sorry
+
+theorem t_aux_2 :
+    Function.Injective l := by
+  sorry
+
+
+theorem inf_left_inverse :
+    Set.Infinite {f : ℕ+ → ℕ+ | ∀ n : ℕ+, l (s n) = n} := by
+  /- TODO: l(s(n)) = n -> l(n+1) = n -> l(m) = m-1, para m >= 2 e l(m) = k para m = 1 com m = n+1
+    criar funcao l que tem argumentos k e n;
+    provar que l é inversa esquerda para qlq k (t_aux_1)
+    provar que a aplicacao k -> l(k,n) é injetiva (t_aux_2)
+  -/
+
+  sorry
+
+
+
+
 
 variable {G : Type*} [Group G]
 
@@ -241,4 +294,3 @@ theorem exercise_4_7 (x y : G) (hx : orderOf x = 2) (hy : orderOf y = 2)
     ⟨1, x, y, x * y, hx1.symm, hy1.symm, hxy1.symm, hne, hxne, hyne, rfl⟩
 
 end Chapter02
-
